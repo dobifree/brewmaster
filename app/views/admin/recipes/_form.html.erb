@@ -1,0 +1,50 @@
+<% ingredients = Ingredient.active.order(:ingredient_type, :name) %>
+
+<%= form_with model: [ :admin, recipe ], class: "space-y-6" do |f| %>
+  <% if recipe.errors.any? %>
+    <div class="rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <ul class="list-disc pl-5">
+        <% recipe.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= f.hidden_field :origin %>
+  <%= f.hidden_field :is_public %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :name, "Nombre", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.text_field :name, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+    <div>
+      <%= f.label :style, "Estilo", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.text_field :style, placeholder: "American IPA, Stout…", class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+  </div>
+
+  <div data-controller="nested-form">
+    <h3 class="mb-2 text-sm font-semibold text-stone-700">Ingredientes</h3>
+    <div class="space-y-3" data-nested-form-target="rows">
+      <%= f.fields_for :recipe_ingredients do |rif| %>
+        <%= render "recipe_ingredient_fields", f: rif, ingredients: ingredients %>
+      <% end %>
+    </div>
+
+    <template data-nested-form-target="template">
+      <%= f.fields_for :recipe_ingredients, RecipeIngredient.new, child_index: "NEW_RECORD" do |rif| %>
+        <%= render "recipe_ingredient_fields", f: rif, ingredients: ingredients %>
+      <% end %>
+    </template>
+
+    <button type="button" data-action="nested-form#add"
+            class="mt-3 rounded border border-amber-600 px-3 py-2 text-sm text-amber-700 hover:bg-amber-50">
+      + Agregar ingrediente
+    </button>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit "Guardar", class: "rounded bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+    <%= link_to "Cancelar", admin_recipes_path, class: "text-sm text-stone-500 hover:underline" %>
+  </div>
+<% end %>

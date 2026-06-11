@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Brewmaster — cerveza artesanal con IA" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-stone-950 text-stone-100">
+    <header class="absolute inset-x-0 top-0 z-10">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <span class="text-xl font-bold tracking-tight text-amber-400">🍺 Brewmaster</span>
+        <div class="flex items-center gap-3 text-sm">
+          <%= link_to "Ingresar", new_user_session_path, class: "text-stone-300 hover:text-amber-300" %>
+          <%= link_to "Crear cuenta", new_user_registration_path,
+                class: "rounded-full bg-amber-500 px-4 py-2 font-medium text-stone-950 hover:bg-amber-400" %>
+        </div>
+      </nav>
+    </header>
+
+    <main><%= yield %></main>
+
+    <footer class="border-t border-stone-800 py-8 text-center text-xs text-stone-500">
+      🍺 Brewmaster · Cerveza artesanal personalizada guiada por IA
+    </footer>
+  </body>
+</html>

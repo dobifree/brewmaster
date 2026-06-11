@@ -1,0 +1,6 @@
+<%= turbo_stream.replace dom_id(@order_ingredient) do %>
+  <%= render "order_ingredients/line", order_ingredient: @order_ingredient, order: @order %>
+<% end %>
+<%= turbo_stream.replace "order_summary" do %>
+  <%= render OrderSummaryComponent.new(order: @order.reload) %>
+<% end %>

@@ -1,0 +1,9 @@
+<div id="<%= dom_id %>" class="flex <%= assistant? ? "justify-start" : "justify-end" %>">
+  <div class="max-w-[80%] rounded-2xl px-4 py-2 text-sm shadow-sm <%= assistant? ? "bg-stone-100 text-stone-800" : "bg-amber-600 text-white" %>">
+    <div class="mb-0.5 text-xs font-semibold opacity-70"><%= author_label %></div>
+    <div id="<%= body_id %>" class="whitespace-pre-wrap"><%= @message.content %></div>
+    <% if model_used.present? %>
+      <div class="mt-1 text-[10px] opacity-50">vía <%= model_used %></div>
+    <% end %>
+  </div>
+</div>

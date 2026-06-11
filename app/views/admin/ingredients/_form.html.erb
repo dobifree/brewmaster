@@ -1,0 +1,61 @@
+<%= form_with model: [ :admin, ingredient ], class: "space-y-5" do |f| %>
+  <% if ingredient.errors.any? %>
+    <div class="rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <ul class="list-disc pl-5">
+        <% ingredient.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Nombre", class: "block text-sm font-medium text-stone-700" %>
+    <%= f.text_field :name, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Descripción (contexto para la IA)", class: "block text-sm font-medium text-stone-700" %>
+    <%= f.text_area :description, rows: 3, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :ingredient_type, "Tipo", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.select :ingredient_type, ingredient_type_options, {}, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+    <div>
+      <%= f.label :unit, "Unidad", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.select :unit, unit_options, {}, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :min_qty, "Cantidad mínima", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.number_field :min_qty, step: :any, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+    <div>
+      <%= f.label :max_qty, "Cantidad máxima", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.number_field :max_qty, step: :any, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :unit_cost, "Costo unitario", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.number_field :unit_cost, step: :any, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+    <div>
+      <%= f.label :added_value, "Valor agregado (venta)", class: "block text-sm font-medium text-stone-700" %>
+      <%= f.number_field :added_value, step: :any, class: "mt-1 w-full rounded border-stone-300 shadow-sm" %>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 text-sm text-stone-700">
+    <%= f.check_box :active, class: "rounded border-stone-300" %> Activo
+  </label>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit "Guardar", class: "rounded bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+    <%= link_to "Cancelar", admin_ingredients_path, class: "text-sm text-stone-500 hover:underline" %>
+  </div>
+<% end %>

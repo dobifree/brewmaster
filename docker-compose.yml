@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: brewmaster_postgres
+    environment:
+      POSTGRES_USER: brewmaster
+      POSTGRES_PASSWORD: brewmaster
+      POSTGRES_DB: brewmaster_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - brewmaster_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brewmaster"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # IA local gratuita para el maestro cervecero (fallback cuando no hay API key de Anthropic).
+  # Modelo por defecto: llama3.2 (3B). Descargar con:
+  #   docker exec brewmaster_ollama ollama pull llama3.2
+  ollama:
+    image: ollama/ollama:latest
+    container_name: brewmaster_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - brewmaster_ollama:/root/.ollama
+
+volumes:
+  brewmaster_pg_data:
+  brewmaster_ollama:

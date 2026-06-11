@@ -1,0 +1,11 @@
+<% if @saved %>
+  <%= turbo_stream.append "order_lines" do %>
+    <%= render "order_ingredients/line", order_ingredient: @order_ingredient, order: @order %>
+  <% end %>
+  <%= turbo_stream.replace "palette_#{@order_ingredient.ingredient_id}" do %>
+    <%= render "orders/palette_item", ingredient: @order_ingredient.ingredient, order: @order, in_order: true %>
+  <% end %>
+  <%= turbo_stream.replace "order_summary" do %>
+    <%= render OrderSummaryComponent.new(order: @order.reload) %>
+  <% end %>
+<% end %>

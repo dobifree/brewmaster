@@ -1,0 +1,91 @@
+<%# Hero %>
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950"></div>
+  <div class="absolute -right-24 top-10 h-96 w-96 rounded-full bg-amber-600/20 blur-3xl"></div>
+  <div class="absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-amber-800/20 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-6xl px-6 pb-24 pt-36 text-center">
+    <span class="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-1 text-xs font-medium uppercase tracking-widest text-amber-300">
+      Cerveza artesanal · a tu medida
+    </span>
+    <h1 class="mx-auto mt-6 max-w-3xl text-5xl font-extrabold leading-tight tracking-tight text-stone-50 sm:text-6xl">
+      Diseña tu cerveza con un
+      <span class="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">maestro cervecero IA</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-stone-300">
+      Elige tus maltas, lúpulos y levaduras, y deja que la inteligencia artificial te explique
+      en tiempo real cómo cada ingrediente cambia el sabor, cuerpo, aroma y amargor de tu cerveza.
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-4">
+      <%= link_to "Crear mi cerveza", new_user_registration_path,
+            class: "rounded-full bg-amber-500 px-8 py-3 text-base font-semibold text-stone-950 shadow-lg shadow-amber-500/30 transition hover:bg-amber-400" %>
+      <%= link_to "Ya tengo cuenta", new_user_session_path,
+            class: "rounded-full border border-stone-600 px-8 py-3 text-base font-medium text-stone-200 hover:border-amber-400 hover:text-amber-300" %>
+    </div>
+  </div>
+</section>
+
+<%# Diferencial %>
+<section class="mx-auto max-w-6xl px-6 py-20">
+  <div class="grid gap-8 md:grid-cols-3">
+    <div class="rounded-2xl border border-stone-800 bg-stone-900/60 p-7">
+      <div class="mb-3 text-3xl">🌾</div>
+      <h3 class="mb-2 text-lg font-semibold text-stone-100">Ingredientes reales</h3>
+      <p class="text-sm text-stone-400">Maltas, lúpulos, levaduras y adjuntos con rangos y costos reales. Arma desde cero o parte de una receta de la casa.</p>
+    </div>
+    <div class="rounded-2xl border border-amber-700/40 bg-amber-950/30 p-7">
+      <div class="mb-3 text-3xl">🤖</div>
+      <h3 class="mb-2 text-lg font-semibold text-amber-200">Asesor IA en vivo</h3>
+      <p class="text-sm text-stone-300">El maestro cervecero conoce tu receta actual y te explica el efecto de cada ingrediente mientras la ajustas.</p>
+    </div>
+    <div class="rounded-2xl border border-stone-800 bg-stone-900/60 p-7">
+      <div class="mb-3 text-3xl">⚗️</div>
+      <h3 class="mb-2 text-lg font-semibold text-stone-100">Validación al instante</h3>
+      <p class="text-sm text-stone-400">Cantidades dentro de rango, costo estimado en tiempo real y seguimiento del pedido hasta la entrega.</p>
+    </div>
+  </div>
+</section>
+
+<%# Cómo funciona %>
+<section class="border-y border-stone-800 bg-stone-900/40">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="mb-12 text-center text-3xl font-bold text-stone-100">Cómo funciona</h2>
+    <div class="grid gap-8 sm:grid-cols-3">
+      <% [
+        ["1", "Elige tus ingredientes", "Desde cero, una receta base o una propuesta de la IA."],
+        ["2", "Conversa con la IA", "Pregunta cómo lograr el estilo que buscas y ajusta cantidades."],
+        ["3", "Envía tu pedido", "Confirma el costo estimado y sigue el avance de tu producción."]
+      ].each do |num, title, desc| %>
+        <div class="text-center">
+          <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500 text-lg font-bold text-stone-950"><%= num %></div>
+          <h3 class="mb-1 font-semibold text-stone-100"><%= title %></h3>
+          <p class="text-sm text-stone-400"><%= desc %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# Recetas destacadas %>
+<% if @featured_recipes.any? %>
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="mb-10 text-center text-3xl font-bold text-stone-100">Recetas de la casa</h2>
+    <div class="grid gap-6 sm:grid-cols-3">
+      <% @featured_recipes.each do |recipe| %>
+        <div class="rounded-2xl border border-stone-800 bg-stone-900/60 p-6">
+          <h3 class="text-lg font-semibold text-amber-200"><%= recipe.name %></h3>
+          <p class="mb-3 text-sm text-stone-500"><%= recipe.style.presence || "Estilo libre" %></p>
+          <p class="text-xs text-stone-400"><%= recipe.ingredients.map(&:name).first(4).join(" · ") %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<%# CTA final %>
+<section class="mx-auto max-w-3xl px-6 pb-24 text-center">
+  <h2 class="text-3xl font-bold text-stone-100">¿Listo para tu primera cerveza?</h2>
+  <p class="mt-3 text-stone-400">Crea tu cuenta y empieza a diseñar en minutos.</p>
+  <%= link_to "Empezar ahora", new_user_registration_path,
+        class: "mt-8 inline-block rounded-full bg-amber-500 px-8 py-3 text-base font-semibold text-stone-950 shadow-lg shadow-amber-500/30 transition hover:bg-amber-400" %>
+</section>

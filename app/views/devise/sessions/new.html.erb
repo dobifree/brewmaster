@@ -1,0 +1,27 @@
+<h2 class="mb-6 text-center text-2xl font-bold text-stone-50">Ingresar</h2>
+
+<%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+  <div>
+    <%= f.label :email, "Correo", class: "mb-1 block text-sm font-medium text-stone-300" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email",
+          class: "w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:border-amber-500 focus:ring-amber-500" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "Contraseña", class: "mb-1 block text-sm font-medium text-stone-300" %>
+    <%= f.password_field :password, autocomplete: "current-password",
+          class: "w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:border-amber-500 focus:ring-amber-500" %>
+  </div>
+
+  <% if devise_mapping.rememberable? %>
+    <label class="flex items-center gap-2 text-sm text-stone-400">
+      <%= f.check_box :remember_me, class: "rounded border-stone-600 bg-stone-800 text-amber-500" %>
+      Recordarme
+    </label>
+  <% end %>
+
+  <%= f.submit "Ingresar",
+        class: "w-full cursor-pointer rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 transition hover:bg-amber-400" %>
+<% end %>
+
+<%= render "devise/shared/links" %>

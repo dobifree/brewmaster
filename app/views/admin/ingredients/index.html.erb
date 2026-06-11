@@ -1,0 +1,45 @@
+<% content_for :title, "Ingredientes" %>
+
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-bold text-stone-900">Ingredientes</h1>
+  <%= link_to "Nuevo ingrediente", new_admin_ingredient_path,
+        class: "rounded bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+</div>
+
+<div class="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-stone-200 text-sm">
+    <thead class="bg-stone-50 text-left text-xs uppercase tracking-wide text-stone-500">
+      <tr>
+        <th class="px-4 py-3">Nombre</th>
+        <th class="px-4 py-3">Tipo</th>
+        <th class="px-4 py-3">Rango</th>
+        <th class="px-4 py-3">Costo</th>
+        <th class="px-4 py-3">Valor</th>
+        <th class="px-4 py-3">Activo</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-stone-100">
+      <% @ingredients.each do |ingredient| %>
+        <tr>
+          <td class="px-4 py-3 font-medium text-stone-800"><%= ingredient.name %></td>
+          <td class="px-4 py-3"><%= ingredient_type_label(ingredient.ingredient_type) %></td>
+          <td class="px-4 py-3 text-stone-500"><%= "#{ingredient.min_qty.to_i}–#{ingredient.max_qty.to_i} #{ingredient.unit}" %></td>
+          <td class="px-4 py-3 text-stone-500"><%= number_to_currency(ingredient.unit_cost, precision: 4) %></td>
+          <td class="px-4 py-3 text-stone-500"><%= number_to_currency(ingredient.added_value, precision: 4) %></td>
+          <td class="px-4 py-3">
+            <span class="rounded-full px-2 py-1 text-xs <%= ingredient.active? ? "bg-green-100 text-green-700" : "bg-stone-200 text-stone-500" %>">
+              <%= ingredient.active? ? "Sí" : "No" %>
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <%= link_to "Editar", edit_admin_ingredient_path(ingredient), class: "text-amber-700 hover:underline" %>
+            <%= button_to "Eliminar", admin_ingredient_path(ingredient), method: :delete,
+                  class: "ml-2 text-red-600 hover:underline",
+                  form: { data: { turbo_confirm: "¿Eliminar #{ingredient.name}?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

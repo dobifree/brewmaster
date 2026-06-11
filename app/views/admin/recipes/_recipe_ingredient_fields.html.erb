@@ -1,0 +1,16 @@
+<div class="flex items-end gap-3" data-nested-form-row>
+  <div class="flex-1">
+    <%= f.label :ingredient_id, "Ingrediente", class: "block text-xs font-medium text-stone-600" %>
+    <%= f.collection_select :ingredient_id, ingredients, :id, :name,
+          { include_blank: "Selecciona…" },
+          class: "mt-1 w-full rounded border-stone-300 text-sm shadow-sm" %>
+  </div>
+  <div class="w-32">
+    <%= f.label :default_qty, "Cantidad", class: "block text-xs font-medium text-stone-600" %>
+    <%= f.number_field :default_qty, step: :any,
+          class: "mt-1 w-full rounded border-stone-300 text-sm shadow-sm" %>
+  </div>
+  <%= f.hidden_field :_destroy %>
+  <button type="button" data-action="nested-form#remove"
+          class="mb-1 rounded bg-stone-100 px-3 py-2 text-sm text-red-600 hover:bg-stone-200">Quitar</button>
+</div>

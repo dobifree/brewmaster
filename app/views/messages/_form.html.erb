@@ -1,0 +1,9 @@
+<%= form_with model: [ conversation, Message.new ],
+      url: conversation_messages_path(conversation),
+      id: "message_form", class: "flex items-end gap-2" do |f| %>
+  <%= f.text_area :content, rows: 2, placeholder: "Pregúntale al maestro cervecero…",
+        required: true,
+        class: "flex-1 rounded-lg border-stone-300 text-sm shadow-sm" %>
+  <%= f.submit "Enviar",
+        class: "rounded-lg bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600" %>
+<% end %>

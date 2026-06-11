@@ -1,0 +1,27 @@
+<% ingredient = order_ingredient.ingredient %>
+<% in_range = ingredient.qty_in_range?(order_ingredient.quantity) %>
+<%= turbo_frame_tag dom_id(order_ingredient) do %>
+  <div class="flex items-center gap-3 rounded-lg border p-3 <%= in_range ? "border-stone-200 bg-white" : "border-red-300 bg-red-50" %>">
+    <div class="flex-1">
+      <div class="font-medium text-stone-800"><%= ingredient.name %></div>
+      <div class="text-xs text-stone-400">
+        Rango <%= ingredient.min_qty.to_i %>–<%= ingredient.max_qty.to_i %> <%= ingredient.unit %>
+      </div>
+      <% unless in_range %>
+        <div class="text-xs font-medium text-red-600">⚠ Fuera de rango (no guardado)</div>
+      <% end %>
+    </div>
+
+    <%= form_with model: [ @order || order_ingredient.order, order_ingredient ], method: :patch,
+          data: { controller: "autosubmit" }, class: "flex items-center gap-1" do |f| %>
+      <%= f.number_field :quantity, step: :any,
+            data: { action: "input->autosubmit#submit" },
+            class: "w-24 rounded text-sm #{in_range ? "border-stone-300" : "border-red-400"}" %>
+      <span class="text-xs text-stone-400"><%= ingredient.unit %></span>
+    <% end %>
+
+    <%= button_to "✕", order_order_ingredient_path(order_ingredient.order, order_ingredient), method: :delete,
+          class: "rounded bg-stone-100 px-2 py-1 text-sm text-red-600 hover:bg-stone-200",
+          form: { data: { turbo_confirm: "¿Quitar #{ingredient.name}?" } } %>
+  </div>
+<% end %>

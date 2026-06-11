@@ -1,0 +1,41 @@
+<% content_for :title, @conversation.title %>
+<%= turbo_stream_from @conversation %>
+
+<div class="mx-auto flex max-w-2xl flex-col" style="height: calc(100vh - 9rem)">
+  <div class="mb-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-bold text-stone-900">🍺 Maestro cervecero IA</h1>
+      <p class="text-sm text-stone-500"><%= @conversation.title %></p>
+    </div>
+    <%= link_to "← Conversaciones", conversations_path, class: "text-sm text-stone-500 hover:underline" %>
+  </div>
+
+  <% if AnthropicChatStreamer.available? %>
+    <div class="mb-3 rounded border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs text-emerald-700">
+      Conectado a Claude (<%= AnthropicChatStreamer::MODEL %>).
+    </div>
+  <% elsif OllamaChatStreamer.available? %>
+    <div class="mb-3 rounded border border-sky-200 bg-sky-50 px-4 py-2 text-xs text-sky-700">
+      Usando IA local gratuita vía Ollama (<%= OllamaChatStreamer.model %>).
+    </div>
+  <% else %>
+    <div class="mb-3 rounded border border-amber-300 bg-amber-50 px-4 py-2 text-xs text-amber-800">
+      Nota: no hay motor de IA disponible (configura ANTHROPIC_API_KEY o levanta Ollama).
+    </div>
+  <% end %>
+
+  <div id="messages" class="flex-1 space-y-3 overflow-y-auto rounded-lg border border-stone-200 bg-white p-4">
+    <% if @messages.empty? %>
+      <p class="py-8 text-center text-sm text-stone-400">
+        Empieza la conversación: pregunta por estilos, ingredientes o cómo mejorar tu cerveza.
+      </p>
+    <% end %>
+    <% @messages.each do |message| %>
+      <%= render "messages/bubble", message: message %>
+    <% end %>
+  </div>
+
+  <div class="mt-3">
+    <%= render "messages/form", conversation: @conversation %>
+  </div>
+</div>

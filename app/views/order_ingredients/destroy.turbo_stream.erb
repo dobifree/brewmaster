@@ -1,0 +1,7 @@
+<%= turbo_stream.remove dom_id(@order_ingredient) %>
+<%= turbo_stream.replace "palette_#{@ingredient.id}" do %>
+  <%= render "orders/palette_item", ingredient: @ingredient, order: @order, in_order: false %>
+<% end %>
+<%= turbo_stream.replace "order_summary" do %>
+  <%= render OrderSummaryComponent.new(order: @order.reload) %>
+<% end %>
